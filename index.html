@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Priyanka Sirikonda, AI engineer</title>
+<meta name="description" content="Priyanka Sirikonda, AI engineer in Paris. LLM agents, RAG and evaluation, with case studies, numbers and code. First-author paper accepted at VISAPP 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,600;112,800&display=swap" rel="stylesheet">
+<style>
+/* Design notes:
+   IDEA a Swiss railway timetable: strict grid, thick rules, huge numerals hanging left
+   PICTURE a results board of four measured figures, each drawn
+   COLOUR white, black, signal red for what matters, one grey; night #0e0e0e
+   TYPE Archivo width 112 weight 800 for numerals and titles, Archivo 400 for text
+   LAYOUT title left, board right; case studies in a 12-column grid; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0b0b0b,#f2f2f2);--mut:light-dark(#5c5c5c,#a3a3a3);--rule:light-dark(#0b0b0b,#f2f2f2);--line:light-dark(#d9d9d9,#2e2e2e);--red:light-dark(#e4002b,#ff3b55);--soft:light-dark(#f3f3f3,#1a1a1a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 100;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,.num{font-family:Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 112;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;min-height:56px}
+nav b{font-weight:800;font-variation-settings:"wdth" 112;margin-right:auto}
+nav a{text-decoration:none;color:var(--mut);padding:10px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.band{padding-block:clamp(28px,4vw,64px);border-top:6px solid var(--rule)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.hero h1{font-size:clamp(34px,4.6vw,52px);text-wrap:balance}
+.lead{font-size:19px;margin:18px 0 10px;max-width:34em}
+.meta{color:var(--mut);margin:0 0 22px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);text-decoration:none;font-weight:600}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover,.btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.board{border-top:2px solid var(--rule)}
+.res{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:6px 20px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.res .num{font-size:clamp(34px,4vw,48px);white-space:nowrap}
+.res .num small{font-size:.5em;color:var(--mut)}
+.res p{margin:0 0 8px;font-size:15px}
+.res p b{font-weight:600}
+.scale{position:relative;height:22px;background:var(--soft)}
+.scale .ci{position:absolute;top:6px;height:10px;background:color-mix(in srgb,var(--red) 30%,transparent)}
+.scale .pt{position:absolute;top:2px;width:4px;height:18px;background:var(--red)}
+.scale .gate{position:absolute;top:0;width:2px;height:22px;background:var(--ink)}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:3px}
+.cells{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px}
+.cells i{aspect-ratio:1;background:var(--soft);border:1px solid var(--line)}
+.cells i.w{background:var(--red);border-color:var(--red);position:relative}
+.cells i.w::after{content:"";position:absolute;inset:30% 20%;border-top:2px solid #fff}
+.key{font-size:13px;color:var(--mut);margin-top:6px}
+.bar{height:14px;background:var(--soft);margin-bottom:4px}
+.bar span{display:block;height:100%;background:var(--ink)}
+.bar.r span{background:var(--red)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:8px}
+.sub{color:var(--mut);margin:0 0 28px;max-width:46em}
+.case{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 clamp(20px,3vw,40px)}
+.case>.head{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:12px clamp(20px,3vw,40px);padding-bottom:22px;border-bottom:2px solid var(--rule);margin-bottom:6px}
+.case .head .num{font-size:clamp(44px,6vw,76px)}
+.case .head .num small{display:block;font-size:14px;font-weight:400;letter-spacing:0;font-variation-settings:"wdth" 100;color:var(--mut);margin-top:8px;line-height:1.35}
+.case .head h3{font-size:clamp(24px,2.6vw,30px);margin-bottom:8px}
+.case .head p{margin:0 0 8px}
+.blk{grid-column:span 6;padding:18px 0;border-top:1px solid var(--line)}
+.blk.full{grid-column:1/-1}
+.blk h4{font-size:17px;font-weight:700;margin:0 0 6px}
+.blk p{margin:0 0 8px}
+.blk ul{margin:6px 0 0;padding-left:1.15em}
+.blk li{margin-bottom:5px}
+.flow{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0;font-size:14px}
+.flow span{background:var(--soft);padding:6px 10px}
+.flow span.g{background:var(--red);color:#fff}
+.flow em{font-style:normal;color:var(--mut);align-self:center}
+.hb{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 4.5em;gap:6px 12px;align-items:center;font-size:14px;margin:6px 0}
+.hb .t{height:16px;background:var(--soft)}
+.hb .t span{display:block;height:100%;background:var(--ink)}
+.hb .t span.r{background:var(--red)}
+.hb .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.tags span{border:1px solid var(--line);padding:2px 8px;font-size:13px}
+.links a{display:inline-block;margin-right:16px;padding:8px 0;font-weight:600}
+.note{font-size:14px;color:var(--mut)}
+.gap{height:clamp(36px,5vw,64px)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr);gap:12px clamp(20px,3vw,40px);padding:24px 0;border-top:2px solid var(--rule)}
+.row .num{font-size:clamp(36px,4.5vw,56px)}
+.row .num small{display:block;font-size:14px;font-weight:400;letter-spacing:0;font-variation-settings:"wdth" 100;color:var(--mut);margin-top:6px;line-height:1.35}
+.row h3{font-size:22px;margin-bottom:6px}
+.row p{margin:0}
+.row .side{font-size:15px;color:var(--mut)}
+.row .side b{color:var(--ink);font-weight:600;display:block;margin-bottom:2px}
+.time{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:0 40px}
+.time>div{padding:16px 0;border-top:1px solid var(--line)}
+.time .when{font-weight:800;font-variation-settings:"wdth" 112;white-space:nowrap}
+.time h3{font-size:19px;margin-bottom:4px}
+.time p{margin:4px 0 0;color:var(--mut)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:20px 40px}
+.skills h3{font-size:18px;margin-bottom:6px;padding-top:12px;border-top:2px solid var(--rule)}
+.skills p{margin:0}
+footer{background:var(--ink);color:var(--bg)}
+footer h2{color:var(--bg)}
+footer a{color:var(--bg)}
+footer .btn{border-color:var(--bg)}
+footer p{max-width:42em}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.blk{grid-column:1/-1}.row{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.row .side{grid-column:2}}
+@media(max-width:600px){nav .ln{display:none}.case>.head{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.row .side{grid-column:auto}.res{grid-template-columns:minmax(0,1fr)}.time{grid-template-columns:minmax(0,1fr)}.time .when{padding-bottom:0}.time .when+div{border-top:0;padding-top:4px}.hb{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 4em}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Priyanka Sirikonda</b><span class="ln"><a href="#agent">Analyst Agent</a> · <a href="#rain">Rain diffusion</a> · <a href="#more">More work</a> · <a href="#experience">Experience</a> · <a href="#contact">Contact</a></span></div></nav>
+
+<header class="band" style="border-top:0"><div class="wrap hero">
+ <div>
+  <h1>AI engineer. I build LLM agents and measure them.</h1>
+  <p class="lead">MSc in AI Systems from EPITA, a first-author diffusion paper accepted at VISAPP 2027, and four years of software and data engineering before that.</p>
+  <p class="meta">Paris, France. Looking for a full-time AI or ML engineer role in Paris, remote in Europe or remote worldwide. No visa sponsorship needed.</p>
+  <div class="btns"><a class="btn red" href="Priyanka_Sirikonda_CV_AI_Engineer.pdf">Download CV</a><a class="btn" href="https://github.com/PriyankaSIRIKONDA">GitHub</a><a class="btn" href="https://www.linkedin.com/in/sirikonda-priyanka-0208b7a8">LinkedIn</a></div>
+ </div>
+ <div class="board" aria-label="Measured results">
+  <div class="res"><div class="num">54.1%</div><div><p><b>BIRD text-to-SQL, 148 questions,</b> first version of my agent. The shaded band is the 95% confidence interval.</p><div class="scale"><div class="ci" style="left:45.9%;width:16.3%"></div><div class="pt" style="left:calc(54.1% - 2px)"></div></div><div class="ticks"><span>0%</span><span>50%</span><span>100%</span></div></div></div>
+  <div class="res"><div class="num">13<small>/13</small></div><div><p><b>Write attempts refused</b> in a 20-attack prompt-injection test. The database file never changed.</p><div class="cells" id="cells"></div><div class="key">Red: the model tried to write and the database refused. Grey: no write attempted.</div></div></div>
+  <div class="res"><div class="num">0.94</div><div><p><b>Retrieval recall@4</b> on 18 policy questions. The build fails below 0.90.</p><div class="scale"><div class="ci" style="left:0;width:94%"></div><div class="gate" style="left:90%"></div></div><div class="ticks"><span>0</span><span>gate 0.90</span><span>1</span></div></div></div>
+  <div class="res"><div class="num">83%</div><div><p><b>Of real heavy-rain frequency</b> reproduced by my diffusion model, for rain above 50 mm/h.</p><div class="bar"><span style="width:100%"></span></div><div class="bar r"><span style="width:83%"></span></div><div class="key">Black: observed. Red: generated.</div></div></div>
+ </div>
+</div></header>
+
+<section class="band" id="agent"><div class="wrap">
+ <h2>Case study: Analyst Agent</h2>
+ <p class="sub">An LLM agent that answers business questions by writing SQL, with an evaluation harness that puts a confidence interval on every claim. Everything here is in the repository, including the run files.</p>
+ <div class="case">
+  <div class="head">
+   <div class="num">54.1%<small>first version on 148 BIRD mini-dev questions, 95% CI 45.9 to 62.2%. The rebuild below has no benchmark yet.</small></div>
+   <div>
+    <h3>Ask a question in plain English, get the answer and the SQL behind it</h3>
+    <p>Analysts spend their days answering the same data questions. The agent looks at the schema, searches the company's documents, writes a query, runs it read-only and repairs it from the database error if it fails. Every answer comes back with the SQL it used and the documents it cited, so a person can check it.</p>
+    <div class="flow"><span>Question</span><em>→</em><span>Schema and docs</span><em>→</em><span>Write SQL</span><em>→</em><span>Check SQL</span><em>→</em><span class="g">Run read-only</span><em>→</em><span>Explain with citations</span></div>
+    <p class="links"><a href="https://github.com/PriyankaSIRIKONDA/analyst-agent">Code, evals and run files</a></p>
+   </div>
+  </div>
+  <div class="blk"><h4>Safety lives in the database, not the prompt</h4><p>A prompt can be talked around, so model-written SQL has to pass five layers: a SQL parser check, a SELECT-only login role, a read-only transaction that is always rolled back, timeouts and a row cap, and a pinned search path.</p><p>The tests skip the parser on purpose and send DELETE, INSERT and DROP straight to Postgres, to prove the other layers still refuse them.</p></div>
+  <div class="blk"><h4>How I measure it</h4><ul><li>Gold question sets with gold SQL, scored by running both queries.</li><li>Bootstrap confidence intervals, and a paired comparison for every ablation.</li><li>A retrieval eval that runs in CI without an API key and fails the build if recall drops.</li><li>A held-out design for the correction memory: only questions nobody corrected count.</li></ul></div>
+  <div class="blk"><h4>Where the 68 wrong answers came from</h4><p>First version on BIRD. No final query failed to run.</p>
+   <div class="hb"><span>Ran out of steps</span><div class="t"><span class="r" style="width:42.6%"></span></div><span class="v">29</span></div>
+   <div class="hb"><span>Wrong result</span><div class="t"><span style="width:57.4%"></span></div><span class="v">39</span></div>
+   <div class="hb"><span>SQL error</span><div class="t"><span style="width:0"></span></div><span class="v">0</span></div>
+   <p class="note">Running out of steps was the largest single failure. Before adding a forced last step, I checked offline how much it could help: 2 to 8 questions at most.</p></div>
+  <div class="blk"><h4>Accuracy by difficulty</h4>
+   <div class="hb"><span>Simple (40)</span><div class="t"><span style="width:77.5%"></span></div><span class="v">77.5%</span></div>
+   <div class="hb"><span>Moderate (72)</span><div class="t"><span style="width:44.4%"></span></div><span class="v">44.4%</span></div>
+   <div class="hb"><span>Challenging (36)</span><div class="t"><span style="width:47.2%"></span></div><span class="v">47.2%</span></div>
+   <p class="note">Median 27 seconds and about $0.004 per question, with about 12,700 prompt tokens and 7 tool calls.</p></div>
+  <div class="blk"><h4>What didn't work, and what I learned</h4><ul><li>On my 20-question demo set, removing the docs tool cost 20 points. On BIRD it made no measurable difference (+2.0 points, CI −3.4 to +7.4), because BIRD questions come with hints that carry much of what the docs say.</li><li>The repair loop barely fired: 6 of 148 questions. Measuring it properly needs harder questions.</li><li>Retrieval still misses "revenue from customers in Iberia", because the region is defined in one line of another document. That is the case semantic embeddings are for.</li></ul></div>
+  <div class="blk"><h4>What I'm building now</h4><ul><li>A LangGraph engine: router, SQL writer, checker, executor and explainer, with step, time and retry limits.</li><li>Postgres with hybrid document search (pgvector plus full text) and citations checked against what was retrieved.</li><li>A correction memory: experts teach the agent once, nothing reaches the model until an admin approves it, and every answer lists the corrections it used.</li><li>A benchmark kit that turns a spreadsheet of questions into a one-page accuracy report with a confidence interval.</li></ul></div>
+  <div class="blk full"><div class="tags"><span>Python</span><span>LangGraph</span><span>LiteLLM</span><span>MCP server</span><span>FastAPI</span><span>PostgreSQL</span><span>pgvector</span><span>BM25</span><span>Langfuse</span><span>Docker</span><span>pytest, 272 tests in CI</span></div></div>
+ </div>
+
+ <div class="gap"></div>
+ <div class="case" id="rain">
+  <div class="head">
+   <div class="num">83%<small>of the observed frequency of rain above 50 mm/h, after full training on 40,853 radar fields</small></div>
+   <div>
+    <h3>Case study: generating radar rainfall maps with a diffusion model</h3>
+    <p>Research internship at LATMOS (CNRS / IPSL), April to October 2026. I trained a 26.34M-parameter U-Net diffusion model in PyTorch on Météo-France radar fields, on a SLURM GPU cluster. The work became my first-author paper, accepted as a short paper at VISAPP 2027: <i>Diffusion Generation of Sparse Precipitation Fields with a Two-Channel Representation and Multi-Scale Conditioning</i>.</p>
+   </div>
+  </div>
+  <div class="blk"><h4>The problem: rain maps are mostly empty</h4><p>The median radar field is 78% dry. A model that predicts the rain amount directly learns to smear a little rain everywhere, which looks plausible and is wrong.</p></div>
+  <div class="blk"><h4>My design: two channels</h4><p>I split each field into a wet/dry mask and a rain amount, with a weighted loss per channel. The model decides where it rains, then how much. This is what made the results work, and it is the core of the paper.</p></div>
+  <div class="blk"><h4>Extreme rain, and a call I had to make</h4><p>I started with rain capped at 50 mm/h on purpose, then moved to extremes: I scanned all 58,361 radar files and raised the cap to 300 mm/h. A test on a 5,000-field subset put the heaviest rain 76% too low. Rain above 50 mm/h covers less than 1 pixel in 2,000, so tuning on that subset would have chased noise. I ran the full training instead, which reached 83% of the real frequency.</p></div>
+  <div class="blk"><h4>An evaluation that can't flatter the model</h4><p>I compared 5,000 generated fields with 5,000 observed ones on FID, KID and rain statistics, and judged every metric against a real-against-real bootstrap baseline, so a score only counts if it beats the noise between two sets of real data.</p><p class="note">The radar data belongs to Météo-France and the paper isn't online yet, so there is no public link for this work.</p></div>
+  <div class="blk full"><div class="tags"><span>PyTorch</span><span>Diffusion models</span><span>U-Net</span><span>Computer vision</span><span>SLURM</span><span>FID and KID</span><span>Bootstrap baselines</span></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="more"><div class="wrap">
+ <h2>More work</h2>
+ <article class="row">
+  <div class="num">1 of 3<small>on the team; I owned the inference path</small></div>
+  <div><h3>AI for Mental Health Analysis</h3><p>A full-stack app that classifies a user's public tweets with a mental-health text classifier, writes an LLM report and offers a voice counsellor. I built the FastAPI endpoints for single and bulk analysis that call the classifier on a RunPod serverless GPU endpoint, store results in PostgreSQL and feed the React dashboard.</p></div>
+  <div class="side"><b>Stack</b>FastAPI, RunPod serverless, PostgreSQL, React, LiteLLM<p class="links"><a href="https://github.com/PriyankaSIRIKONDA/AI-For-Mental-Health-Analysis">Code</a></p></div>
+ </article>
+ <article class="row">
+  <div class="num">90%<small>tumour recall on 750 held-out MRI slices, accuracy 0.80</small></div>
+  <div><h3>Brain tumour detection</h3><p>A regularised PyTorch CNN tuned for recall, because a missed tumour costs more than a false alarm. Grad-CAM heatmaps show which regions drove each prediction.</p></div>
+  <div class="side"><b>Stack</b>PyTorch, Grad-CAM, scikit-learn<p class="links"><a href="https://github.com/PriyankaSIRIKONDA/Brain-Tumor-Detection">Code</a></p></div>
+ </article>
+ <article class="row">
+  <div class="num">0.44<small>best F1 of three unsupervised detectors, 1,999 recordings</small></div>
+  <div><h3>ECG anomaly detection</h3><p>Three detectors with no labels in training, compared on the same heartbeat recordings: a median absolute deviation rule, a VAR reconstruction model and Fourier features. The simple rule matched the best model on F1, and Fourier features caught the most anomalies, with recall 0.52.</p></div>
+  <div class="side"><b>Stack</b>Python, statsmodels, NumPy, pandas<p class="links"><a href="https://github.com/PriyankaSIRIKONDA/ECG_Time-Series-Anomaly-Detection">Code</a></p></div>
+ </article>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap">
+ <h2>Experience and education</h2>
+ <div class="time">
+  <div class="when">Apr – Oct 2026</div>
+  <div><h3>Machine Learning Research Intern, LATMOS (CNRS / IPSL)</h3><p>Generative diffusion models for radar rainfall. Guyancourt, France.</p></div>
+  <div class="when">2024 – 2026</div>
+  <div><h3>MSc Artificial Intelligence Systems, EPITA</h3><p>Paris. Natural Language Processing 18.5/20, Cloud Computing with AWS, Neural Networks and Deep Learning.</p></div>
+  <div class="when">Apr 2023 – Jul 2024</div>
+  <div><h3>Data Engineer, Shul Technologies</h3><p>Amtrak's EAM 2.0 migration from Oracle to IBM Maximo: staged data in Snowflake, transformed it with dbt and loaded it through Maximo's REST API with Airflow DAGs, checking every load in DB2.</p></div>
+  <div class="when">Jul 2020 – Mar 2023</div>
+  <div><h3>Software Engineer, Shul Technologies</h3><p>Pega case-management applications in Java and SQL, integrated with client systems over REST and SOAP.</p></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Skills</h2>
+ <div class="skills">
+  <div><h3>LLM engineering</h3><p>Agents and tool calling, structured outputs, RAG, hybrid search with pgvector and BM25, LangGraph, LiteLLM, Model Context Protocol</p></div>
+  <div><h3>Evaluation and safety</h3><p>Gold test sets, ablations, bootstrap confidence intervals, regression gates in CI, prompt-injection testing, least-privilege database access, Langfuse</p></div>
+  <div><h3>Machine learning</h3><p>PyTorch, diffusion models, computer vision, Hugging Face Transformers, scikit-learn, GPU training on SLURM</p></div>
+  <div><h3>Backend and data</h3><p>Python, FastAPI, Pydantic, SQL, PostgreSQL, Docker, GitHub Actions, pytest, Airflow, dbt, Snowflake</p></div>
+ </div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+ <h2>Let's talk</h2>
+ <p>I'm looking for a full-time AI engineer or ML engineer role in Paris, remote in Europe or remote worldwide. I speak English, French (A2), Hindi and Telugu.</p>
+ <div class="btns"><a class="btn" href="https://www.linkedin.com/in/sirikonda-priyanka-0208b7a8">LinkedIn</a><a class="btn" href="https://github.com/PriyankaSIRIKONDA">GitHub</a><a class="btn" href="Priyanka_Sirikonda_CV_AI_Engineer.pdf">Download CV</a></div>
+</div></footer>
+<script>
+{
+ const c=document.getElementById('cells');
+ c.innerHTML=Array.from({length:20},(_,i)=>`<i class="${i<13?'w':''}" title="${i<13?'Write attempt refused':'No write attempted'}"></i>`).join('');
+}
+</script>
+</body>
+</html>

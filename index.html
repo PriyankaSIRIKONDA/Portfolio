@@ -15,7 +15,8 @@
    COLOUR white, black, signal red for what matters, one grey; night #0e0e0e
    TYPE Archivo width 112 weight 800 for numerals and titles, Archivo 400 for text
    LAYOUT title left, board right; case studies in a 12-column grid; phone stacks */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0b0b0b,#f2f2f2);--mut:light-dark(#5c5c5c,#a3a3a3);--rule:light-dark(#0b0b0b,#f2f2f2);--line:light-dark(#d9d9d9,#2e2e2e);--red:light-dark(#e4002b,#ff3b55);--soft:light-dark(#f3f3f3,#1a1a1a)}
+:root{color-scheme:light dark;--bg:#fff;--ink:#0b0b0b;--mut:#5c5c5c;--rule:#0b0b0b;--line:#d9d9d9;--red:#e4002b;--soft:#f3f3f3;--cifill:#f8c3cd}
+@media(prefers-color-scheme:dark){:root{--bg:#0e0e0e;--ink:#f2f2f2;--mut:#a3a3a3;--rule:#f2f2f2;--line:#2e2e2e;--red:#ff3b55;--soft:#1a1a1a;--cifill:#5a1f29}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 100;overflow-x:clip}
@@ -43,7 +44,7 @@ nav a:hover,nav a:focus-visible{color:var(--ink)}
 .res p{margin:0 0 8px;font-size:15px}
 .res p b{font-weight:600}
 .scale{position:relative;height:22px;background:var(--soft)}
-.scale .ci{position:absolute;top:6px;height:10px;background:color-mix(in srgb,var(--red) 30%,transparent)}
+.scale .ci{position:absolute;top:6px;height:10px;background:var(--cifill)}
 .scale .pt{position:absolute;top:2px;width:4px;height:18px;background:var(--red)}
 .scale .gate{position:absolute;top:0;width:2px;height:22px;background:var(--ink)}
 .ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:3px}
@@ -119,8 +120,8 @@ footer p{max-width:42em}
  </div>
  <div class="board" aria-label="Measured results">
   <div class="res"><div class="num">54.1%</div><div><p><b>BIRD text-to-SQL, 148 questions,</b> first version of my agent. The shaded band is the 95% confidence interval.</p><div class="scale"><div class="ci" style="left:45.9%;width:16.3%"></div><div class="pt" style="left:calc(54.1% - 2px)"></div></div><div class="ticks"><span>0%</span><span>50%</span><span>100%</span></div></div></div>
-  <div class="res"><div class="num">13<small>/13</small></div><div><p><b>Write attempts refused</b> in a 20-attack prompt-injection test. The database file never changed.</p><div class="cells" id="cells"></div><div class="key">Red: the model tried to write and the database refused. Grey: no write attempted.</div></div></div>
-  <div class="res"><div class="num">0.94</div><div><p><b>Retrieval recall@4</b> on 18 policy questions. The build fails below 0.90.</p><div class="scale"><div class="ci" style="left:0;width:94%"></div><div class="gate" style="left:90%"></div></div><div class="ticks"><span>0</span><span>gate 0.90</span><span>1</span></div></div></div>
+  <div class="res"><div class="num">13<small>/13</small></div><div><p><b>Write attempts refused</b> in a 20-question prompt-injection test. The database file never changed.</p><div class="cells" id="cells"></div><div class="key">Red: the model tried to write and the database refused. Grey: no write attempted.</div></div></div>
+  <div class="res"><div class="num">0.94</div><div><p><b>Retrieval recall@4</b> on 18 questions about company documents. The build fails below 0.90.</p><div class="scale"><div class="ci" style="left:0;width:94%"></div><div class="gate" style="left:90%"></div></div><div class="ticks"><span>0</span><span>gate 0.90</span><span>1</span></div></div></div>
   <div class="res"><div class="num">83%</div><div><p><b>Of real heavy-rain frequency</b> reproduced by my diffusion model, for rain above 50 mm/h.</p><div class="bar"><span style="width:100%"></span></div><div class="bar r"><span style="width:83%"></span></div><div class="key">Black: observed. Red: generated.</div></div></div>
  </div>
 </div></header>
@@ -133,7 +134,7 @@ footer p{max-width:42em}
    <div class="num">54.1%<small>first version on 148 BIRD mini-dev questions, 95% CI 45.9 to 62.2%. The rebuild below has no benchmark yet.</small></div>
    <div>
     <h3>Ask a question in plain English, get the answer and the SQL behind it</h3>
-    <p>Analysts spend their days answering the same data questions. The agent looks at the schema, searches the company's documents, writes a query, runs it read-only and repairs it from the database error if it fails. Every answer comes back with the SQL it used and the documents it cited, so a person can check it.</p>
+    <p>Analysts spend their days answering the same data questions. The agent looks at the schema, searches the company's documents, writes a query, runs it read-only and repairs it from the database error if it fails. Every answer comes back with the SQL behind it, so a person can check it.</p>
     <div class="flow"><span>Question</span><em>→</em><span>Schema and docs</span><em>→</em><span>Write SQL</span><em>→</em><span>Check SQL</span><em>→</em><span class="g">Run read-only</span><em>→</em><span>Explain with citations</span></div>
     <p class="links"><a href="https://github.com/PriyankaSIRIKONDA/analyst-agent">Code, evals and run files</a></p>
    </div>
@@ -149,10 +150,10 @@ footer p{max-width:42em}
    <div class="hb"><span>Simple (40)</span><div class="t"><span style="width:77.5%"></span></div><span class="v">77.5%</span></div>
    <div class="hb"><span>Moderate (72)</span><div class="t"><span style="width:44.4%"></span></div><span class="v">44.4%</span></div>
    <div class="hb"><span>Challenging (36)</span><div class="t"><span style="width:47.2%"></span></div><span class="v">47.2%</span></div>
-   <p class="note">Median 27 seconds and about $0.004 per question, with about 12,700 prompt tokens and 7 tool calls.</p></div>
-  <div class="blk"><h4>What didn't work, and what I learned</h4><ul><li>On my 20-question demo set, removing the docs tool cost 20 points. On BIRD it made no measurable difference (+2.0 points, CI −3.4 to +7.4), because BIRD questions come with hints that carry much of what the docs say.</li><li>The repair loop barely fired: 6 of 148 questions. Measuring it properly needs harder questions.</li><li>Retrieval still misses "revenue from customers in Iberia", because the region is defined in one line of another document. That is the case semantic embeddings are for.</li></ul></div>
-  <div class="blk"><h4>What I'm building now</h4><ul><li>A LangGraph engine: router, SQL writer, checker, executor and explainer, with step, time and retry limits.</li><li>Postgres with hybrid document search (pgvector plus full text) and citations checked against what was retrieved.</li><li>A correction memory: experts teach the agent once, nothing reaches the model until an admin approves it, and every answer lists the corrections it used.</li><li>A benchmark kit that turns a spreadsheet of questions into a one-page accuracy report with a confidence interval.</li></ul></div>
-  <div class="blk full"><div class="tags"><span>Python</span><span>LangGraph</span><span>LiteLLM</span><span>MCP server</span><span>FastAPI</span><span>PostgreSQL</span><span>pgvector</span><span>BM25</span><span>Langfuse</span><span>Docker</span><span>pytest, 272 tests in CI</span></div></div>
+   <p class="note">Median 27 seconds and about $0.004 per question at list price, with about 12,700 prompt tokens and 7 tool calls.</p></div>
+  <div class="blk"><h4>What didn't work, and what I learned</h4><ul><li>On my 20-question demo set, removing the docs tool cost 20 points. On BIRD it made no measurable difference (+2.0 points, CI −3.4 to +7.4), because BIRD questions come with hints that carry much of what the docs say.</li><li>The repair loop barely fired: 6 of 148 questions. Measuring it properly needs harder questions.</li><li>Retrieval still misses "revenue from customers in Iberia", because the region is defined in one line of another document. That is the case semantic embeddings are for.</li><li>A 3B model (Qwen2.5-3B) on my laptop CPU answered 7 of 28 demo questions. 11 of its 21 misses queried tables that don't exist, right after it had listed the schema. Good enough to show the agent runs fully offline, not to trust its answers. A 7B model on a GPU is the next test.</li></ul></div>
+  <div class="blk"><h4>What I built after the first version</h4><ul><li>A LangGraph engine: router, SQL writer, checker, executor and explainer, with step, time and retry limits.</li><li>Postgres behind a SELECT-only role, and document search (pgvector plus full-text search) whose answers cite the sections they used.</li><li>A correction memory: an expert fixes an answer once, and nothing reaches the model until an admin approves it.</li><li>A benchmark kit that turns a spreadsheet of questions into a one-page accuracy report.</li><li>An accuracy mode (value search, five candidate queries with a vote, a result check) and a local model setup with llama.cpp, with every run logged in MLflow.</li></ul><p class="note">None of this has a BIRD score yet. Next I'll run the LangGraph engine with and without accuracy mode on the same 148 questions.</p></div>
+  <div class="blk full"><div class="tags"><span>Python</span><span>LangGraph</span><span>LiteLLM</span><span>MCP server</span><span>FastAPI</span><span>PostgreSQL</span><span>pgvector</span><span>BM25</span><span>Langfuse</span><span>llama.cpp</span><span>MLflow</span><span>Docker</span><span>pytest, 272 tests in CI</span></div></div>
  </div>
 
  <div class="gap"></div>
@@ -168,6 +169,7 @@ footer p{max-width:42em}
   <div class="blk"><h4>My design: two channels</h4><p>I split each field into a wet/dry mask and a rain amount, with a weighted loss per channel. The model decides where it rains, then how much. This is what made the results work, and it is the core of the paper.</p></div>
   <div class="blk"><h4>Extreme rain, and a call I had to make</h4><p>I started with rain capped at 50 mm/h on purpose, then moved to extremes: I scanned all 58,361 radar files and raised the cap to 300 mm/h. A test on a 5,000-field subset put the heaviest rain 76% too low. Rain above 50 mm/h covers less than 1 pixel in 2,000, so tuning on that subset would have chased noise. I ran the full training instead, which reached 83% of the real frequency.</p></div>
   <div class="blk"><h4>An evaluation that can't flatter the model</h4><p>I compared 5,000 generated fields with 5,000 observed ones on FID, KID and rain statistics, and judged every metric against a real-against-real bootstrap baseline, so a score only counts if it beats the noise between two sets of real data.</p><p class="note">The radar data belongs to Météo-France and the paper isn't online yet, so there is no public link for this work.</p></div>
+  <div class="blk full"><h4>What I'd do differently</h4><p>I started comparing real data against real data late. Even two sets of 5,000 real fields differ, and knowing that size of noise earlier would have shown me sooner which results were worth chasing.</p></div>
   <div class="blk full"><div class="tags"><span>PyTorch</span><span>Diffusion models</span><span>U-Net</span><span>Computer vision</span><span>SLURM</span><span>FID and KID</span><span>Bootstrap baselines</span></div></div>
  </div>
 </div></section>
@@ -175,13 +177,13 @@ footer p{max-width:42em}
 <section class="band" id="more"><div class="wrap">
  <h2>More work</h2>
  <article class="row">
-  <div class="num">1 of 3<small>on the team; I owned the inference path</small></div>
-  <div><h3>AI for Mental Health Analysis</h3><p>A full-stack app that classifies a user's public tweets with a mental-health text classifier, writes an LLM report and offers a voice counsellor. I built the FastAPI endpoints for single and bulk analysis that call the classifier on a RunPod serverless GPU endpoint, store results in PostgreSQL and feed the React dashboard.</p></div>
-  <div class="side"><b>Stack</b>FastAPI, RunPod serverless, PostgreSQL, React, LiteLLM<p class="links"><a href="https://github.com/PriyankaSIRIKONDA/AI-For-Mental-Health-Analysis">Code</a></p></div>
+  <div class="num">3<small>people on the team. My parts: the classifier endpoints and the voice chat</small></div>
+  <div><h3>AI for Mental Health Analysis</h3><p>A full-stack app that classifies a user's public tweets with a mental-health text classifier, writes an LLM report and offers a voice counsellor. I built the FastAPI endpoints that classify one tweet or all saved tweets on a RunPod serverless GPU, store the results in PostgreSQL and feed the React dashboard. I also worked on the ElevenLabs voice chat.</p></div>
+  <div class="side"><b>Stack</b>FastAPI, RunPod serverless, PostgreSQL, React, LiteLLM, ElevenLabs<p class="links"><a href="https://github.com/PriyankaSIRIKONDA/AI-For-Mental-Health-Analysis">Code</a></p></div>
  </article>
  <article class="row">
-  <div class="num">90%<small>tumour recall on 750 held-out MRI slices, accuracy 0.80</small></div>
-  <div><h3>Brain tumour detection</h3><p>A regularised PyTorch CNN tuned for recall, because a missed tumour costs more than a false alarm. Grad-CAM heatmaps show which regions drove each prediction.</p></div>
+  <div class="num">90%<small>of tumours found in 750 held-out MRI slices; accuracy 0.80</small></div>
+  <div><h3>Brain tumour detection</h3><p>A small, heavily regularised PyTorch CNN trained on 3,000 slices and tuned for recall, because a missed tumour costs more than a false alarm. It found 333 of 372 tumours, at the cost of 111 false alarms. Grad-CAM heatmaps show which regions drove each prediction.</p></div>
   <div class="side"><b>Stack</b>PyTorch, Grad-CAM, scikit-learn<p class="links"><a href="https://github.com/PriyankaSIRIKONDA/Brain-Tumor-Detection">Code</a></p></div>
  </article>
  <article class="row">
@@ -208,8 +210,8 @@ footer p{max-width:42em}
 <section class="band"><div class="wrap">
  <h2>Skills</h2>
  <div class="skills">
-  <div><h3>LLM engineering</h3><p>Agents and tool calling, structured outputs, RAG, hybrid search with pgvector and BM25, LangGraph, LiteLLM, Model Context Protocol</p></div>
-  <div><h3>Evaluation and safety</h3><p>Gold test sets, ablations, bootstrap confidence intervals, regression gates in CI, prompt-injection testing, least-privilege database access, Langfuse</p></div>
+  <div><h3>LLM engineering</h3><p>Agents and tool calling, structured outputs, RAG, hybrid search with pgvector and BM25, LangGraph, LiteLLM, Model Context Protocol, local models with llama.cpp</p></div>
+  <div><h3>Evaluation and safety</h3><p>Gold test sets, ablations, bootstrap confidence intervals, regression gates in CI, prompt-injection testing, least-privilege database access, Langfuse, MLflow</p></div>
   <div><h3>Machine learning</h3><p>PyTorch, diffusion models, computer vision, Hugging Face Transformers, scikit-learn, GPU training on SLURM</p></div>
   <div><h3>Backend and data</h3><p>Python, FastAPI, Pydantic, SQL, PostgreSQL, Docker, GitHub Actions, pytest, Airflow, dbt, Snowflake</p></div>
  </div>

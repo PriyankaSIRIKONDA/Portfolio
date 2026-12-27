@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Priyanka Sirikonda, AI engineer</title>
 <meta name="description" content="Priyanka Sirikonda, AI engineer in Paris. LLM agents, RAG and evaluation, with case studies, numbers and code. First-author paper accepted at VISAPP 2027.">
+<meta property="og:title" content="Priyanka Sirikonda, AI engineer">
+<meta property="og:description" content="I build LLM agents and measure them. First-author paper accepted at VISAPP 2027. Paris, open to AI and ML engineer roles.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://priyankasirikonda.github.io/Portfolio/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,600;112,800&display=swap" rel="stylesheet">
@@ -99,32 +103,54 @@ h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:8px}
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:20px 40px}
 .skills h3{font-size:18px;margin-bottom:6px;padding-top:12px;border-top:2px solid var(--rule)}
 .skills p{margin:0}
+.contact{margin:0 0 18px;font-size:15px}
+.contact a{font-weight:600}
+.glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(16px,2.4vw,32px)}
+.glance a{display:block;text-decoration:none;padding:16px 0 18px;border-top:2px solid var(--rule)}
+.glance a:hover h3,.glance a:focus-visible h3{color:var(--red)}
+.glance .k{font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.glance h3{font-size:19px;margin:6px 0 6px}
+.glance p{margin:0;font-size:15px;color:var(--mut)}
+.pub{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:12px 40px;padding:20px 0;border-top:2px solid var(--rule)}
+.pub .venue{font-weight:800;font-variation-settings:"wdth" 112;font-size:22px}
+.pub h3{font-size:20px;margin-bottom:6px}
+.pub p{margin:0 0 6px}
 footer{background:var(--ink);color:var(--bg)}
 footer h2{color:var(--bg)}
 footer a{color:var(--bg)}
 footer .btn{border-color:var(--bg)}
 footer p{max-width:42em}
-@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.blk{grid-column:1/-1}.row{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.row .side{grid-column:2}}
-@media(max-width:600px){nav .ln{display:none}.case>.head{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.row .side{grid-column:auto}.res{grid-template-columns:minmax(0,1fr)}.time{grid-template-columns:minmax(0,1fr)}.time .when{padding-bottom:0}.time .when+div{border-top:0;padding-top:4px}.hb{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 4em}}
+@media(max-width:900px){.glance{grid-template-columns:repeat(2,minmax(0,1fr))}.pub{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}.blk{grid-column:1/-1}.row{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.row .side{grid-column:2}}
+@media(max-width:600px){.glance{grid-template-columns:minmax(0,1fr)}nav .ln{display:none}.case>.head{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.row .side{grid-column:auto}.res{grid-template-columns:minmax(0,1fr)}.time{grid-template-columns:minmax(0,1fr)}.time .when{padding-bottom:0}.time .when+div{border-top:0;padding-top:4px}.hb{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 4em}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Priyanka Sirikonda</b><span class="ln"><a href="#agent">Analyst Agent</a> · <a href="#rain">Rain diffusion</a> · <a href="#more">More work</a> · <a href="#experience">Experience</a> · <a href="#contact">Contact</a></span></div></nav>
+<nav><div class="wrap"><b>Priyanka Sirikonda</b><span class="ln"><a href="#agent">Analyst Agent</a> · <a href="#rain">Rain diffusion</a> · <a href="#publication">Paper</a> · <a href="#more">More work</a> · <a href="#experience">Experience</a> · <a href="#contact">Contact</a></span></div></nav>
 
 <header class="band" style="border-top:0"><div class="wrap hero">
  <div>
   <h1>AI engineer. I build LLM agents and measure them.</h1>
   <p class="lead">MSc in AI Systems from EPITA, a first-author diffusion paper accepted at VISAPP 2027, and four years of software and data engineering before that.</p>
-  <p class="meta">Paris, France. Looking for a full-time AI or ML engineer role in Paris, remote in Europe or remote worldwide. French residence permit (post-study work eligible).</p>
+  <p class="meta">Paris, France. Open to AI and ML engineer roles and research internships from January 2027, in Paris, remote in Europe or remote worldwide. French residence permit (post-study work eligible).</p>
+  <p class="contact"><a href="mailto:priyankasirikonda04@gmail.com">priyankasirikonda04@gmail.com</a></p>
   <div class="btns"><a class="btn red" href="Priyanka_Sirikonda_CV_AI_Engineer.pdf">Download CV</a><a class="btn" href="https://github.com/PriyankaSIRIKONDA">GitHub</a><a class="btn" href="https://www.linkedin.com/in/sirikonda-priyanka-0208b7a8">LinkedIn</a></div>
  </div>
  <div class="board" aria-label="Measured results">
-  <div class="res"><div class="num">54.1%</div><div><p><b>BIRD text-to-SQL, 148 questions,</b> first version of my agent. The shaded band is the 95% confidence interval.</p><div class="scale"><div class="ci" style="left:45.9%;width:16.3%"></div><div class="pt" style="left:calc(54.1% - 2px)"></div></div><div class="ticks"><span>0%</span><span>50%</span><span>100%</span></div></div></div>
+  <div class="res"><div class="num">1st<small> author</small></div><div><p><b>Paper accepted at VISAPP 2027.</b> Diffusion generation of sparse rainfall fields with a two-channel representation, from my research internship at CNRS. <a href="#publication">Read more</a></p></div></div>
   <div class="res"><div class="num">13<small>/13</small></div><div><p><b>Write attempts refused</b> in a 20-question prompt-injection test. The database file never changed.</p><div class="cells" id="cells"></div><div class="key">Red: the model tried to write and the database refused. Grey: no write attempted.</div></div></div>
   <div class="res"><div class="num">0.94</div><div><p><b>Retrieval recall@4</b> on 18 questions about company documents. The build fails below 0.90.</p><div class="scale"><div class="ci" style="left:0;width:94%"></div><div class="gate" style="left:90%"></div></div><div class="ticks"><span>0</span><span>gate 0.90</span><span>1</span></div></div></div>
-  <div class="res"><div class="num">83%</div><div><p><b>Of real heavy-rain frequency</b> reproduced by my diffusion model, for rain above 50 mm/h.</p><div class="bar"><span style="width:100%"></span></div><div class="bar r"><span style="width:83%"></span></div><div class="key">Black: observed. Red: generated.</div></div></div>
+  <div class="res"><div class="num">83%</div><div><p><b>Of real heavy-rain frequency</b> reproduced by my diffusion model, for rain above 50 mm/h.</p><div class="bar"><span style="width:100%"></span></div><div class="bar r"><span style="width:83%"></span></div><div class="key">Top bar: observed. Red: generated.</div></div></div>
  </div>
 </div></header>
+
+<section class="band" aria-label="Selected work"><div class="wrap">
+ <div class="glance">
+  <a href="#agent"><span class="k">LLM agents · evaluation</span><h3>Analyst Agent</h3><p>Answers business questions in SQL, read-only, with an eval harness, an MCP server and 272 tests in CI.</p></a>
+  <a href="#rain"><span class="k">Generative models · research</span><h3>Rain diffusion</h3><p>26M-parameter diffusion model on 40,853 radar fields. First-author paper at VISAPP 2027.</p></a>
+  <a href="#more"><span class="k">Vision · explainability</span><h3>Brain tumour detection</h3><p>PyTorch CNN with tumour recall 0.90 on 750 held-out MRI slices, and Grad-CAM heatmaps.</p></a>
+  <a href="#more"><span class="k">Full-stack AI app</span><h3>Mental health analysis</h3><p>Text classifier on a serverless GPU, FastAPI, PostgreSQL and a React dashboard. Team of 3.</p></a>
+ </div>
+</div></section>
 
 <section class="band" id="agent"><div class="wrap">
  <h2>Case study: Analyst Agent</h2>
@@ -174,6 +200,14 @@ footer p{max-width:42em}
  </div>
 </div></section>
 
+<section class="band" id="publication"><div class="wrap">
+ <h2>Publication</h2>
+ <div class="pub">
+  <div class="venue">VISAPP 2027<p class="note" style="font-weight:400;font-size:14px">Short paper, accepted</p></div>
+  <div><h3>Diffusion Generation of Sparse Precipitation Fields with a Two-Channel Representation and Multi-Scale Conditioning</h3><p><b>Priyanka Sirikonda</b> (first author), with LATMOS (CNRS / IPSL).</p><p class="note">The paper isn't online yet and the radar data belongs to Météo-France. The case study above explains the method and results.</p></div>
+ </div>
+</div></section>
+
 <section class="band" id="more"><div class="wrap">
  <h2>More work</h2>
  <article class="row">
@@ -219,8 +253,9 @@ footer p{max-width:42em}
 
 <footer class="band" id="contact"><div class="wrap">
  <h2>Let's talk</h2>
- <p>I'm looking for a full-time AI engineer or ML engineer role in Paris, remote in Europe or remote worldwide. I speak English, French (A2), Hindi and Telugu.</p>
- <div class="btns"><a class="btn" href="https://www.linkedin.com/in/sirikonda-priyanka-0208b7a8">LinkedIn</a><a class="btn" href="https://github.com/PriyankaSIRIKONDA">GitHub</a><a class="btn" href="Priyanka_Sirikonda_CV_AI_Engineer.pdf">Download CV</a></div>
+ <p>I'm open to AI and ML engineer roles and research internships, from January 2027, in Paris, remote in Europe or remote worldwide. I speak English, French (A2), Hindi and Telugu.</p>
+ <p><a href="mailto:priyankasirikonda04@gmail.com">priyankasirikonda04@gmail.com</a></p>
+ <div class="btns"><a class="btn" href="mailto:priyankasirikonda04@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/sirikonda-priyanka-0208b7a8">LinkedIn</a><a class="btn" href="https://github.com/PriyankaSIRIKONDA">GitHub</a><a class="btn" href="Priyanka_Sirikonda_CV_AI_Engineer.pdf">Download CV</a></div>
 </div></footer>
 <script>
 {

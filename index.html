@@ -157,7 +157,7 @@ footer p{max-width:42em}
  <p class="sub">An LLM agent that answers business questions by writing SQL, with an evaluation harness that puts a confidence interval on every claim. Everything here is in the repository, including the run files.</p>
  <div class="case">
   <div class="head">
-   <div class="num">54.1%<small>first version on 148 BIRD mini-dev questions, 95% CI 45.9 to 62.2%. The rebuild below has no benchmark yet.</small></div>
+   <div class="num">66.9%<small>on 148 BIRD mini-dev questions with the LangGraph engine (95% CI 58.8 to 75.0%), up from 54.1% for the first version: +12.8 points, paired 95% CI +5.4 to +20.9, at less than half the cost per question. Three prompt rules came from reading the first version's errors on these same questions, so this may be a little optimistic for new ones.</small></div>
    <div>
     <h3>Ask a question in plain English, get the answer and the SQL behind it</h3>
     <p>Analysts spend their days answering the same data questions. The agent looks at the schema, searches the company's documents, writes a query, runs it read-only and repairs it from the database error if it fails. Every answer comes back with the SQL behind it, so a person can check it.</p>
